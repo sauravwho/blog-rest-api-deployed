@@ -17,6 +17,7 @@ A comprehensive Blog REST API built using Spring Boot, designed to handle user a
 - [Testing](#testing)
 - [Contributing](#contributing)
 - [License](#license)
+- [CI/CD](#cicd)
 
 ---
 
@@ -95,12 +96,13 @@ springboot-blog-rest-api/
 - Java 17+
 - Maven
 - Git
+- Docker (for running with Docker)
 
 ### Steps to Run
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/springboot-blog-rest-api.git
+git clone https://github.com/ashishchaudhary9523/springboot-blog-rest-api.git
 
 # Navigate into the project
 cd springboot-blog-rest-api
@@ -113,6 +115,18 @@ mvn spring-boot:run
 ```
 
 Application will start at: `http://localhost:8080`
+
+### Run with Docker
+
+Ensure you have Docker installed.
+
+```bash
+# Build the Docker image
+docker build -t springboot-blog-rest-api .
+
+# Run the Docker container
+docker run -p 8080:8080 springboot-blog-rest-api
+```
 
 ---
 
@@ -159,6 +173,12 @@ app.jwt.expiration-milliseconds=604800000
 | POST   | `/api/posts/{postId}/comments`        | Add comment to a post    |
 | PUT    | `/api/comments/{id}`                  | Update a comment         |
 | DELETE | `/api/comments/{id}`                  | Delete a comment         |
+
+### API Documentation (Swagger UI)
+
+Once the application is running, you can access the API documentation via Swagger UI:
+
+👉 Swagger UI: `http://localhost:8080/swagger-ui.html`
 
 ---
 
@@ -221,6 +241,12 @@ You can access it here:
 This project’s Docker image is available on Docker Hub for easy setup and deployment.
 
 👉 Docker Hub Repository:https://hub.docker.com/r/ashishchaudhary9523/blog-rest-api-deploy
+
+---
+
+## 🚀 CI/CD
+
+This project uses GitHub Actions for Continuous Integration and Continuous Deployment. The workflow is defined in `.github/workflows/maven-publish.yml`.
 
 ---
 
